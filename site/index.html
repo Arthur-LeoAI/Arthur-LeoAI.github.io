@@ -179,10 +179,13 @@
   #work { background: var(--sun); }
   .grid-work { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(28px, 3.4vw, 48px); }
   .card { overflow: hidden; display: flex; flex-direction: column; transition: transform .15s ease, box-shadow .15s ease; }
-  .card:nth-child(odd) { transform: rotate(-.6deg); }
-  .card:nth-child(even) { transform: rotate(.6deg) translateY(28px); }
+  .card.l, .card.wide { transform: rotate(-.6deg); }
+  .card.r { transform: rotate(.6deg) translateY(28px); }
   .card:hover { transform: translate(-4px, -4px) rotate(0); box-shadow: 12px 12px 0 var(--ink); }
-  .card:nth-child(even):hover { transform: translate(-4px, 24px) rotate(0); }
+  .card.r:hover { transform: translate(-4px, 24px) rotate(0); }
+  .card.wide { grid-column: 1 / -1; transform: rotate(-.3deg); flex-direction: row; }
+  .card.wide .shot { flex: 0 0 56%; aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: var(--b); padding: 18px 0 0 18px; }
+  .card.wide .shot img { border-right: 0; border-radius: 8px 0 0 0; }
   .card .shot { aspect-ratio: 16 / 10; border-bottom: var(--b); overflow: hidden; background: var(--c, var(--mint)); padding: 18px 18px 0; }
   .card .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; border: 2px solid var(--ink); border-bottom: 0; border-radius: 8px 8px 0 0; transition: transform .4s ease; }
   .card:hover .shot img { transform: scale(1.04); }
@@ -281,8 +284,11 @@
     .nav-links { gap: 14px; }
     .nav-links a { font-size: 13px; }
     .grid-work, .grid-skills { grid-template-columns: 1fr; }
-    .card:nth-child(even) { transform: rotate(.6deg); }
-    .card:nth-child(even):hover { transform: translate(-4px,-4px); }
+    .card.r { transform: rotate(.6deg); }
+    .card.r:hover { transform: translate(-4px,-4px); }
+    .card.wide { flex-direction: column; }
+    .card.wide .shot { flex: none; aspect-ratio: 16 / 10; min-height: 0; border-right: 0; border-bottom: var(--b); padding: 18px 18px 0; }
+    .card.wide .shot img { border-right: 2px solid var(--ink); border-radius: 8px 8px 0 0; }
     .job { grid-template-columns: 1fr; }
     .job .when { border-right: 0; border-bottom: var(--b); flex-direction: row; align-items: center; }
     .job .when .big { font-size: 40px; }
@@ -407,7 +413,7 @@
   <div class="wrap">
     <div class="sec-head rv">
       <h2 class="sec-title"><span data-i="work.h1">Selected</span> <span class="hl" data-i="work.h2">Work</span></h2>
-      <p data-i="work.p">A spreadsheet process turned into a decision tool, live data wired into one view, and AI kept under human review.</p>
+      <p data-i="work.p">E-commerce mapped from first product to profit, a spreadsheet process turned into a decision tool, live data wired into one view, and AI kept under human review.</p>
     </div>
     <div class="grid-work" id="projects"></div>
   </div>
@@ -481,7 +487,7 @@ const T = {
     'about.p':'I analyse Amazon performance across 8 European and 3 North American marketplaces, each with 2,000+ ASINs — finding where sales, traffic, fees and ads really break, then fixing them. I work in SQL, Python, Excel and Power BI, and build the pipelines, dashboards and AI-assisted steps that turn one-off analysis into a process. MSc Interactive Media, University College Cork.',
     'about.status':'Based in China · Open to Europe & the UK, North America, Australia & New Zealand · Visa sponsorship required',
     'touch.h':'Get In Touch','touch.cv':'Résumé',
-    'work.h1':'Selected','work.h2':'Work','work.p':'A spreadsheet process turned into a decision tool, live data wired into one view, and AI kept under human review.',
+    'work.h1':'Selected','work.h2':'Work','work.p':'E-commerce mapped from first product to profit, a spreadsheet process turned into a decision tool, live data wired into one view, and AI kept under human review.',
     'skills.h1':'My','skills.h2':'Toolkit','skills.p':'The analyst stack these roles ask for — SQL, Python, Power BI — plus the engineering to automate it.',
     'exp.h1':'Where I’ve','exp.h2':'Worked','exp.p':'Marketplace operations, data platform engineering and research analysis.',
     'contact.tag':'Open to','contact.h':'Need someone to make sense of your data?',
@@ -501,7 +507,7 @@ const T = {
     'about.p':'我负责 Amazon 欧洲 8 个站点和北美 3 个站点的数据分析，每个站点 2,000+ ASIN：从销售、流量、费用和广告数据里找出业绩真正卡住的地方，再动手解决。常用 SQL、Python、Excel 和 Power BI，也会搭建数据管道、看板和 AI 辅助环节，把一次性的分析变成固定流程。爱尔兰科克大学交互媒体硕士。',
     'about.status':'现居中国 · 意向欧洲及英国、北美、澳大利亚与新西兰 · 需要工作签证担保',
     'touch.h':'联系方式','touch.cv':'简历',
-    'work.h1':'精选','work.h2':'作品','work.p':'把表格流程做成决策工具，把实时数据接成一张视图，让 AI 始终处在人工审核之下。',
+    'work.h1':'精选','work.h2':'作品','work.p':'把电商从选品到利润的全流程画成一张图，把表格流程做成决策工具，把实时数据接成一张视图，让 AI 始终处在人工审核之下。',
     'skills.h1':'我的','skills.h2':'工具箱','skills.p':'目标岗位要求的分析技能——SQL、Python、Power BI——以及把它自动化的工程能力。',
     'exp.h1':'工作','exp.h2':'经历','exp.p':'电商平台运营、数据平台开发与科研数据分析。',
     'contact.tag':'求职方向','contact.h':'需要有人帮你读懂数据吗？',
@@ -515,19 +521,23 @@ const T = {
 };
 
 const PROJECTS = [
-  { id:'mcda', n:'01', repo:'MCDA-Tool-2.0', img:'assets/mcda-live.png', c:'var(--mint)',
+  { id:'atlas', n:'01', repo:'E-Commerce-Knowledge-Graph', img:'assets/atlas-map.png', c:'var(--cream)', wide:true,
+    title:{en:'E-commerce Ops Atlas',zh:'电商运营全景图谱'}, tag:{en:'E-commerce knowledge graph',zh:'电商知识图谱'}, status:{en:'Live site · open source',zh:'已上线 · 开源'},
+    summary:{en:'A free, bilingual map of how e-commerce works, built for beginners: 48 points across 9 business areas joined by 106 cause-and-effect links, Amazon US rules with their sources and review dates, and calculators that show their working.',zh:'面向新手的免费中英双语电商全景图：9 个业务领域、48 个节点、106 条因果关系；Amazon 美国站规则附来源与复查日期；计算器列出每一步的计算过程。'},
+    facts:{en:['48 points · 106 links','24 sourced Amazon US rules','Landed cost to break-even ad cost','AI skill on the same data'],zh:['48 个节点 · 106 条关系','24 条带来源的 Amazon 美国站规则','从落地成本到盈亏平衡广告费','基于同一数据的 AI 技能']}, stack:'JavaScript · YAML · JSON Schema · Node test runner · GitHub Actions & Pages' },
+  { id:'mcda', n:'02', repo:'MCDA-Tool-2.0', img:'assets/mcda-live.png', c:'var(--mint)',
     title:{en:'MCDA Tool',zh:'MCDA 决策工具'}, tag:{en:'Process to tool',zh:'流程工具化'}, status:{en:'Live tool · pre-release',zh:'已上线 · 预发布阶段'},
     summary:{en:'Rebuilt an Excel-based research analysis as a web decision tool: import a table, set criteria and weights, and get an explained, robustness-checked recommendation.',zh:'把基于 Excel 的科研分析重做成网页决策工具：导入表格、设定准则与权重，得到有解释、经过稳健性检验的推荐结果。'},
     facts:{en:['Weighted sum, TOPSIS & Pareto','Robustness check on weights','Excel/CSV in, Excel report out'],zh:['加权求和、TOPSIS 与帕累托','权重稳健性检验','Excel/CSV 导入，Excel 报告导出']}, stack:'Python · FastAPI · React · TypeScript · ECharts' },
-  { id:'drone', n:'02', repo:'Drone-monitoring-platform-demo', img:'assets/drone-sim.jpg', c:'var(--sky)',
+  { id:'drone', n:'03', repo:'Drone-monitoring-platform-demo', img:'assets/drone-sim.jpg', c:'var(--sky)',
     title:{en:'Drone Monitoring',zh:'无人机监控平台'}, tag:{en:'Data flow & integration',zh:'数据流与系统集成'}, status:{en:'Working demo · simulated telemetry',zh:'可运行演示 · 模拟遥测'},
     summary:{en:'Connects an HTTP API, time-series storage and a WebSocket feed into a live monitoring console (simulated telemetry).',zh:'把 HTTP API、时序存储和 WebSocket 推送串成一个实时监控控制台（模拟遥测数据）。'},
     facts:{en:['HTTP → InfluxDB → WebSocket','Live map & flight snapshot','Live stream or simulation'],zh:['HTTP → InfluxDB → WebSocket','实时地图与飞行快照','实时数据流或模拟']}, stack:'Node.js · Express · WebSocket · InfluxDB · React · Leaflet · Docker' },
-  { id:'motai', n:'03', repo:'MoTai-Story', img:'assets/motai-writing.jpg', c:'var(--lilac)',
-    title:{en:'MoTai',zh:'MoTai 墨台'}, tag:{en:'Human-centred AI',zh:'以人为本的 AI'}, status:{en:'Desktop app · local beta',zh:'桌面应用 · 本地内测'},
-    summary:{en:'A local-first novel-writing app where AI drafts are checked against the story’s own canon and nothing is written in without the author’s approval.',zh:'本地优先的小说创作应用：AI 草稿会对照作品自身设定检查，未经作者确认，任何内容都不会写入。'},
-    facts:{en:['Drafts confirmed before writing','Consistency check on every draft','Local storage, 5 export formats'],zh:['确认后才写入的草案','每次生成都做一致性检查','本地存储，5 种导出格式']}, stack:'Node.js · Electron · Quill · DeepSeek / OpenAI APIs' },
-  { id:'connoisseur', n:'04', repo:'connoisseur', img:'assets/connoisseur-live.jpg', c:'var(--coral)',
+  { id:'motai', n:'04', repo:'MoTai-Story', img:'assets/motai-cast.png', c:'var(--lilac)',
+    title:{en:'Sumitale · MoTai',zh:'墨台 Sumitale'}, tag:{en:'Human-centred AI',zh:'以人为本的 AI'}, status:{en:'Local beta · web launch in planning',zh:'本地内测 · 网页版上线规划中'},
+    summary:{en:'A bilingual novel-writing studio that turns plain-language ideas into structured story cards — cast and relationships, world rules, timeline, plot spine — which the AI follows when it drafts. Every AI suggestion stays a draft until the author accepts it.',zh:'中英双语的小说创作工作室：把大白话的想法整理成结构化的故事卡片——人物与关系、世界规则、时间线、故事骨架——AI 写正文时以它们为依据。所有 AI 产出都先是草案，作者确认后才写入。'},
+    facts:{en:['Relationship graph & timeline chart','World rules the AI must follow','Drafts confirmed before writing','170+ unit · 80+ E2E tests'],zh:['人物关系图与时间线图表','AI 写作遵守世界规则','确认后才写入的草案','170+ 单元测试 · 80+ 端到端测试']}, stack:'React · TypeScript · Vite · Node.js · Electron · PostgreSQL · LLM APIs' },
+  { id:'connoisseur', n:'05', repo:'connoisseur', img:'assets/connoisseur-live.jpg', c:'var(--coral)',
     title:{en:'Connoisseur',zh:'Connoisseur'}, tag:{en:'Business systems',zh:'业务系统'}, status:{en:'Live MVP · in-memory data',zh:'已上线 MVP · 内存数据'},
     summary:{en:'A commission desk for finding objects and arranging tasks: a brief, a reviewed proposal, then a private case the customer can follow.',zh:'寻物与代办的委托平台：提交需求、审核提案，再通过私密案例页跟进进度。'},
     facts:{en:['Brief → proposal → case','Hashed access codes, none in URLs','Customer desk & admin workspace'],zh:['需求 → 提案 → 案例','访问码哈希存储，不进网址','客户中心与后台工作台']}, stack:'Next.js · TypeScript · Tailwind · In-memory store' }
@@ -584,8 +594,9 @@ function render() {
   const words = t.marquee.map(w => `<span>${esc(w)}</span>`).join('');
   document.getElementById('marq').innerHTML = words + words;
 
+  let col = 0;
   document.getElementById('projects').innerHTML = PROJECTS.map(p => `
-    <a class="card box rv" id="p-${p.id}" style="--c:${p.c}" href="https://github.com/Arthur-LeoAI/${p.repo}" target="_blank" rel="noopener">
+    <a class="card box rv ${p.wide ? 'wide' : (col++ % 2 ? 'r' : 'l')}" id="p-${p.id}" style="--c:${p.c}" href="https://github.com/Arthur-LeoAI/${p.repo}" target="_blank" rel="noopener">
       <div class="shot"><img src="${p.img}" alt="${esc(p.title[lang])}" loading="lazy" /></div>
       <div class="body">
         <div class="meta"><span class="num">${p.n} · ${esc(p.tag[lang])}</span><span class="tag">${esc(p.status[lang])}</span></div>
